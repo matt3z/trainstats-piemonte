@@ -1,42 +1,14 @@
 import streamlit as st
-from utils import *
 
-homepage = st.Page(
-    page = "sections/homepage.py",
-    title = "Homepage",
-    icon="🏠",
-    default=True
+NUOVO = "https://trainstatspiemonte.it"
+
+st.set_page_config(page_title="TrainStats Piemonte si è spostato", page_icon="🚆", layout="centered")
+
+st.title("🚆 TrainStats Piemonte ha un nuovo indirizzo")
+st.write(
+    "Il portale è stato completamente rinnovato e ora si trova su "
+    f"**[trainstatspiemonte.it]({NUOVO})**: nuove statistiche, "
+    "con un'interfaccia più moderna e intuitiva."
 )
-
-dashboard_sfm = st.Page(
-    page = "sections/dashboard_sfm.py",
-    title = "Dashboard SFM",
-    icon="🚉"
-)
-
-guasti_disservizi = st.Page(
-    page = "sections/guasti_e_disservizi.py",
-    title = "Guasti e disservizi",
-    icon="⛔"
-)
-
-informazioni = st.Page(
-    page = "sections/informazioni.py",
-    title = "Informazioni",
-    icon="📢"
-)
-
-area_riservata = st.Page(
-    page = "sections/area_riservata.py",
-    title = "Area riservata",
-    icon="🔐"
-)
-
-pg = st.navigation(
-    {
-        "Statistiche": [homepage, dashboard_sfm, guasti_disservizi],
-        "Altro": [informazioni, area_riservata]
-    }
-)
-
-pg.run()
+st.link_button("Vai al nuovo sito →", NUOVO, type="primary")
+st.caption("Aggiorna i tuoi preferiti: questo indirizzo non viene più aggiornato.")
